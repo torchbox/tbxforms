@@ -16,6 +16,10 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## Unreleased
 
+### Developer
+
+- Replace Poetry with uv for dependency management, building and publishing
+
 ## [4.3.1](https://github.com/torchbox/tbxforms/releases/tag/v4.3.1)
 
 ### Fixed
