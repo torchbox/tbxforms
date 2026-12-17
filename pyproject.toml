@@ -64,7 +64,7 @@ dev = [
     "detect-secrets~=0.13.0",
     "flake8==7.3.0",  # Match version in .pre-commit-config
     "isort==5.12.0",  # Match version in .pre-commit-config
-    "djlint==1.23.3",  # Match version in tox.ini
+    "djlint==1.23.3",  # Match version in tox.ini and .pre-commit-config
     # Testing
     "pytest==7.0.0",  # Match version in tox.ini
     "pytest-icdiff==0.5",  # Match version in tox.ini

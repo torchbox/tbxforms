@@ -27,23 +27,28 @@ repos:
     rev: 24.3.0
     hooks:
       - id: black
-  - repo: https://github.com/pre-commit/mirrors-eslint
-    rev: v7.26.0
-    hooks:
-      - id: eslint
-  - repo: https://github.com/pre-commit/mirrors-prettier
-    rev: v2.3.2
-    hooks:
-      - id: prettier
   - repo: local
     hooks:
+      # Use the versions in package.json (run `npm install` first)
+      - id: eslint
+        name: eslint
+        language: system
+        types: [javascript]
+        entry: node_modules/.bin/eslint --report-unused-disable-directives
+      - id: prettier
+        name: prettier
+        language: system
+        files: \.(css|scss|js|ts|tsx|json|ya?ml|md)$
+        entry: node_modules/.bin/prettier --write
       - id: djlint-templates
         name: Lint project templates
         language: python
+        additional_dependencies: [djlint==1.23.3] # Match version in pyproject.toml
         files: tbxforms/.*\.html$
         entry: djlint
       - id: djlint-snapshots
         name: Check snapshot formatting
         language: python
+        additional_dependencies: [djlint==1.23.3] # Match version in pyproject.toml
         files: tests/.*\.html$
         entry: djlint --check
