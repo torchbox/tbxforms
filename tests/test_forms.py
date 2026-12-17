@@ -53,10 +53,10 @@ def test_date_field_uses_date_input_field():
     assert isinstance(formfields["date"], DateInputField)
 
 
-def test_multiselect_field_uses_checkboxes():
-    builder = WagtailFormBuilder(
-        [make_field("multiselect", choices="Red, Green")]
-    )
+# Editors can separate choices with commas or put one on each line
+@pytest.mark.parametrize("choices", ["Red, Green", "Red\r\nGreen"])
+def test_multiselect_field_uses_checkboxes(choices):
+    builder = WagtailFormBuilder([make_field("multiselect", choices=choices)])
     field = builder.formfields["multiselect"]
     assert isinstance(field.widget, forms.CheckboxSelectMultiple)
     assert list(field.choices) == [("Red", "Red"), ("Green", "Green")]

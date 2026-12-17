@@ -44,9 +44,5 @@ if "FormBuilder" in locals():
             self, field, options
         ) -> django_forms.MultipleChoiceField:
             # Multiselects are difficult to use, so let's revert to checkboxes.
-            options["choices"] = map(
-                lambda x: (x.strip(), x.strip()), field.choices.split(",")
-            )
-            return django_forms.MultipleChoiceField(
-                widget=django_forms.CheckboxSelectMultiple, **options
-            )
+            options.setdefault("widget", django_forms.CheckboxSelectMultiple)
+            return super().create_multiselect_field(field, options)
