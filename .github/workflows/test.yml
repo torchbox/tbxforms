@@ -48,14 +48,10 @@ jobs:
       - run: uv run djlint --check tests
       # Lint the project's templates
       - run: uv run djlint tbxforms
-      # Run only this job's tox envs (3.11 becomes py311). Without -f,
-      # every job also ran the envs for the runner's own Python. Fail if
-      # this Python is missing, rather than skipping every env and passing.
+      # Only this job's tox envs (3.11 becomes py311)
       - run: uv run tox -f "py${UV_PYTHON/./}" --skip-missing-interpreters false
       - run: uv build
-  # The one check branch protection requires, so its name stays the same when
-  # the Python versions change. A skipped required check counts as passing, so
-  # this always runs and fails if any job above failed or was cancelled.
+  # always(): GitHub counts a skipped required check as passing
   tests_pass:
     if: always()
     needs: [test_node, test_python]
