@@ -46,6 +46,19 @@ jobs:
       - run: npm run build
       - run: npm publish --provenance
 
+  github_release:
+    needs: [pypi, npm]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      # The release notes are this version's section of CHANGELOG.md
+      - run: awk -v h="## [${GITHUB_REF_NAME#v}]" 'index($0, h) == 1 {p = 1; next} /^## /{p = 0} p' CHANGELOG.md > notes.md && test -s notes.md
+      - run: gh release create "$GITHUB_REF_NAME" --notes-file notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   testpypi:
     if: github.event_name == 'workflow_dispatch'
     needs: test

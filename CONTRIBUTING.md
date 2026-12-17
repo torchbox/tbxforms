@@ -70,15 +70,9 @@ pip install --index-url https://test.pypi.org/simple/ --no-deps tbxforms
 
 The [Release workflow](https://github.com/torchbox/tbxforms/actions/workflows/release.yml) runs the linters and tests from `test.yml` before it publishes anything. You can still run `pre-commit run --all-files` and `uv run tox` locally first, as described in [Development](#development).
 
-1. Bump project version in pyproject.toml and package.json
-2. Update CHANGELOG headings (add a new heading beneath the "Unreleased" heading)
-3. `uv lock` - Lock python packages
-4. `npm i --package-lock-only` - Lock javascript packages
-5. Commit changes to `main`
-6. Tag release commit (e.g. `v4.2.0`). The tag must match both versions, or the release fails
-7. Push changes and tag to `main` (e.g. `git push origin main v4.2.0`)
-8. Approve the `release` deployment in the tag's Release workflow run. Once the tests pass, it builds and publishes the packages to pypi.org and npmjs.com
-9. Create a [release](https://github.com/torchbox/tbxforms/releases) with relevant changelog entries and upgrade considerations
+1. Check the "Unreleased" section of CHANGELOG.md covers everything in the release, including any upgrade considerations
+2. On an up-to-date `main`, run `scripts/release.sh minor` (or `major`, `patch`, or a version such as `4.4.0`). It bumps the version in `pyproject.toml` and `package.json` and their lockfiles, turns "Unreleased" into the new version's heading, then commits, tags and pushes
+3. Approve the `release` deployment in the tag's Release workflow run. Once the tests pass, it publishes the packages to pypi.org and npmjs.com, then creates the [GitHub release](https://github.com/torchbox/tbxforms/releases) from the version's changelog section
 
 ## Common tasks
 
