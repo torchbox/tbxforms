@@ -8,7 +8,7 @@ We welcome all support, whether on bug reports, code, design, reviews, tests, do
 
 ### Installation
 
-With Python 3.9+, Node 20, and [uv](https://docs.astral.sh/uv/getting-started/installation/) installed, run:
+With Python 3.9+, Node 24, and [uv](https://docs.astral.sh/uv/getting-started/installation/) installed, run:
 
 ```bash
 git clone git@github.com:torchbox/tbxforms.git
@@ -49,7 +49,7 @@ make it easier to test changes to the package within a real-world project.
 To publish a new version of `tbxforms` to test.pypi:
 
 1. Set an alpha version in `pyproject.toml` (e.g. `version = "4.3.0-alpha.1"`)
-2. Run `uv build && uv publish --publish-url https://test.pypi.org/legacy/` to push the new version to test.pypi
+2. Run `scripts/build-python-package.sh && uv publish --publish-url https://test.pypi.org/legacy/` to push the new version to test.pypi
 
 ##### Installing the alpha/test version
 
@@ -77,7 +77,7 @@ pip install --index-url https://test.pypi.org/simple/ --no-deps tbxforms
 8. Tag release commit (e.g. `v4.2.0`)
 9. Push changes and tag to `main`
 10. `npm run build` - build NPM package
-11. `uv build` - build python package
+11. `scripts/build-python-package.sh` - build python package, and check it only has files git tracks
 12. `npm publish` - publish package to npmjs.com
 13. `uv publish` - publish package to pypi.org
 14. Create a [release](https://github.com/torchbox/tbxforms/releases) with relevant changelog entries and upgrade considerations

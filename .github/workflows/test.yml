@@ -48,4 +48,4 @@ jobs:
       # Lint the project's templates
       - run: uv run djlint tbxforms
       - run: uv run tox
-      - run: uv build
+      - run: scripts/build-python-package.sh
