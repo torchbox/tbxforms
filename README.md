@@ -14,7 +14,7 @@ variables can be customised.
 - python `>=3.11`
 - Django `>=5.2`
 - django-crispy-forms `>=2.6,<3.0`
-- wagtail `>=2.15` if using `WagtailBaseForm`
+- wagtail `>=7.0` if using `WagtailBaseForm`
 - sass `>=1.33.0` if building the sass yourself
 
 <!-- prettier-ignore-start -->

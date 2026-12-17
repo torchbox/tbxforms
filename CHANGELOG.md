@@ -19,6 +19,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ### Added
 
 - Django 6.1 and Python 3.15 support [#113]
+- Wagtail 8 support [#115]
 
 ### Changed
 
@@ -27,6 +28,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ### Removed
 
 - Django 4.2, Python 3.9 and Python 3.10 support, as they're all end of life [#113]
+- Wagtail 6 support, as no Wagtail 6 release supports Django 5.2 [#115]
 
 ### Developer
 
@@ -34,6 +36,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Fix the eslint, prettier and djlint pre-commit hooks [#111]
 - Check the built wheel only contains files git tracks [#111]
 - Upgrade the dev tooling and CI actions, and remove unused dev dependencies [#114]
+- Test the Wagtail form builder against Wagtail 7 and 8 [#115]
 
 ## [4.3.1](https://github.com/torchbox/tbxforms/releases/tag/v4.3.1)
 
