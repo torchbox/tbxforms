@@ -4,27 +4,27 @@ default_language_version:
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v3.1.0
+    rev: v6.0.0
     hooks:
       - id: check-yaml
       - id: check-toml
       - id: trailing-whitespace
       - id: check-merge-conflict
-      - id: check-byte-order-marker
+      - id: fix-byte-order-marker
       - id: check-case-conflict
       - id: check-json
       - id: debug-statements
       - id: detect-private-key
-  - repo: https://github.com/timothycrosley/isort
-    rev: 5.12.0
+  - repo: https://github.com/PyCQA/isort
+    rev: 9.0.2
     hooks:
       - id: isort
   - repo: https://github.com/PyCQA/flake8
-    rev: 7.3.0
+    rev: 7.5.0
     hooks:
       - id: flake8
-  - repo: https://github.com/python/black
-    rev: 24.3.0
+  - repo: https://github.com/psf/black-pre-commit-mirror
+    rev: 26.12.0
     hooks:
       - id: black
   - repo: local
@@ -43,12 +43,12 @@ repos:
       - id: djlint-templates
         name: Lint project templates
         language: python
-        additional_dependencies: [djlint==1.23.3] # Match version in pyproject.toml
+        additional_dependencies: [djlint==1.54.9] # Match version in pyproject.toml
         files: tbxforms/.*\.html$
         entry: djlint
       - id: djlint-snapshots
         name: Check snapshot formatting
         language: python
-        additional_dependencies: [djlint==1.23.3] # Match version in pyproject.toml
+        additional_dependencies: [djlint==1.54.9] # Match version in pyproject.toml
         files: tests/.*\.html$
         entry: djlint --check

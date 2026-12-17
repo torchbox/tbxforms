@@ -1,6 +1,8 @@
 import io
 import os
 
+from pathlib import Path
+
 import django
 
 from django.conf import settings as django_settings
@@ -10,9 +12,9 @@ from django.template import (
 )
 from django.test.html import parse_html
 
-import djlint
-
 from crispy_forms.utils import render_crispy_form
+from djlint.reformat import formatter
+from djlint.settings import Config
 from syrupy.extensions.single_file import (
     SingleFileSnapshotExtension,
     WriteMode,
@@ -20,11 +22,9 @@ from syrupy.extensions.single_file import (
 
 from . import settings
 
-DJLINT_CONF = djlint.settings.Config(
+DJLINT_CONF = Config(
     src="-",
-    configuration=(
-        os.path.abspath(os.path.join(__file__, "../pyproject.toml"))
-    ),
+    configuration=Path(__file__).parent.parent / "pyproject.toml",
 )
 
 
@@ -51,18 +51,14 @@ def render_template(template, **kwargs):
     """
     Render a Django Template
     """
-    return djlint.reformat.formatter(
-        DJLINT_CONF, Template(template).render(Context(kwargs))
-    )
+    return formatter(DJLINT_CONF, Template(template).render(Context(kwargs)))
 
 
 def render_form(form, **kwargs):
     """
     Render a form as the `crispy' template tag does
     """
-    return djlint.reformat.formatter(
-        DJLINT_CONF, render_crispy_form(form, context=kwargs)
-    )
+    return formatter(DJLINT_CONF, render_crispy_form(form, context=kwargs))
 
 
 class SingleHTMLFileExtension(SingleFileSnapshotExtension):
@@ -72,4 +68,4 @@ class SingleHTMLFileExtension(SingleFileSnapshotExtension):
     """
 
     _write_mode = WriteMode.TEXT
-    _file_extension = "html"
+    file_extension = "html"

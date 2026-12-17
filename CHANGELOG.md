@@ -29,6 +29,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Replace Poetry with uv for dependency management, building and publishing
 - Fix the eslint, prettier and djlint pre-commit hooks
 - Check the built wheel only contains files git tracks
+- Upgrade the dev tooling and CI actions, and remove unused dev dependencies
 
 ## [4.3.1](https://github.com/torchbox/tbxforms/releases/tag/v4.3.1)
 
