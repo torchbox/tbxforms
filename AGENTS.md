@@ -50,6 +50,25 @@ link the related issue when available, mention snapshot or visual changes, and
 list the checks run. Include screenshots or rendered HTML examples when form
 markup or styling changes.
 
+## Changelog
+
+Add an entry under `## Unreleased` in `CHANGELOG.md` for each notable change,
+in the sections listed at the top of that file. `scripts/release.sh` adds the
+version heading when releasing.
+
+- Keep entries short and high level, like earlier releases. Add detail only
+  where someone needs it to understand the change or upgrade.
+- End each entry with its PR number, e.g. `[#113]`, or `[#109] [#113]` for
+  several.
+- Supported versions get one line per framework under Added or Removed, e.g.
+  `Django support for 5.2, 6.0 and 6.1 [#113]`.
+- Put dependency and tool version changes only under
+  `Pinned packages updated`, one package per line, e.g.
+  `` `vite` from 2.9.18 to 8.0.10 [#109] ``. Write minimum versions of
+  runtime dependencies as `` `django` from 3.2.x to 5.2.x ``.
+- Under Developer, list only changes to how people work on the project, not
+  CI internals.
+
 ## Agent-Specific Instructions
 
 Start new work on a branch and ask for the branch name first. Use uv when
