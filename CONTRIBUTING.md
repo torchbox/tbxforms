@@ -48,39 +48,31 @@ make it easier to test changes to the package within a real-world project.
 
 To publish a new version of `tbxforms` to test.pypi:
 
-1. Set an alpha version in `pyproject.toml` (e.g. `version = "4.3.0-alpha.1"`)
-2. Run `scripts/build-python-package.sh && uv publish --publish-url https://test.pypi.org/legacy/` to push the new version to test.pypi
+1. Push your branch
+2. Run the [Release workflow](https://github.com/torchbox/tbxforms/actions/workflows/release.yml) on your branch: click "Run workflow" and pick the branch (or run `gh workflow run release.yml --ref <branch>`). Once the tests pass, it publishes the branch to test.pypi as an alpha of the next minor version, numbered by the run (e.g. `4.4.0a57`). The run's summary page shows the install command
 
 ##### Installing the alpha/test version
 
-To install the alpha/test version of `tbxforms`, run:
+Install the exact alpha version. test.pypi also has stable versions of `tbxforms`, which pip and Poetry would pick instead:
 
 ```bash
 # Using poetry
-poetry add tbxforms --index-url https://test.pypi.org/simple/
+poetry source add --priority=explicit testpypi https://test.pypi.org/simple/
+poetry add --source testpypi tbxforms==4.4.0a57
 
 # Using pip
-pip install --index-url https://test.pypi.org/simple/ --no-deps tbxforms
+pip install --index-url https://test.pypi.org/simple/ --no-deps tbxforms==4.4.0a57
 ```
 
 (note, you may need to clear your project's poetry cache if Poetry cannot find the latest version: `poetry cache clear --all .`)
 
 ## Publishing
 
-1. `pre-commit run --all-files` - run linters
-2. `uv run tox` - run backend tests against our supported package matrix.
-3. Bump project version in pyproject.toml and package.json
-4. Update CHANGELOG headings (add a new heading beneath the "Unreleased" heading)
-5. `uv lock` - Lock python packages
-6. `npm i --package-lock-only` - Lock javascript packages
-7. Commit changes to `main`
-8. Tag release commit (e.g. `v4.2.0`)
-9. Push changes and tag to `main`
-10. `npm run build` - build NPM package
-11. `scripts/build-python-package.sh` - build python package, and check it only has files git tracks
-12. `npm publish` - publish package to npmjs.com
-13. `uv publish` - publish package to pypi.org
-14. Create a [release](https://github.com/torchbox/tbxforms/releases) with relevant changelog entries and upgrade considerations
+The [Release workflow](https://github.com/torchbox/tbxforms/actions/workflows/release.yml) runs the linters and tests from `test.yml` before it publishes anything. You can still run `pre-commit run --all-files` and `uv run tox` locally first, as described in [Development](#development).
+
+1. Check the "Unreleased" section of CHANGELOG.md covers everything in the release, including any upgrade considerations
+2. On an up-to-date `main`, run `scripts/release.sh minor` (or `major`, `patch`, or a version such as `4.4.0`). It bumps the version in `pyproject.toml` and `package.json` and their lockfiles, turns "Unreleased" into the new version's heading, then commits, tags and pushes
+3. Approve the `release` deployment in the tag's Release workflow run. Once the tests pass, it publishes the packages to pypi.org and npmjs.com, then creates the [GitHub release](https://github.com/torchbox/tbxforms/releases) from the version's changelog section
 
 ## Common tasks
 

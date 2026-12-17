@@ -91,5 +91,3 @@ build-backend = "uv_build"
 
 [tool.uv.build-backend]
 module-root = ""
-# uv_build doesn't read .gitignore, so keep macOS clutter out of the package
-source-exclude = ["**/.DS_Store"]
