@@ -52,6 +52,12 @@ def test_date_field_uses_date_input_field():
     assert isinstance(formfields["date"], DateInputField)
 
 
+def test_date_field_renders_as_date_input(snapshot_html):
+    """The date renders as day, month and year inputs."""
+    form_class = WagtailFormBuilder([make_field("date")]).get_form_class()
+    assert render_form(form_class()) == snapshot_html
+
+
 # Editors can separate choices with commas or put one on each line
 @pytest.mark.parametrize("choices", ["Red, Green", "Red\r\nGreen"])
 def test_multiselect_field_uses_checkboxes(choices):
@@ -61,12 +67,9 @@ def test_multiselect_field_uses_checkboxes(choices):
     assert list(field.choices) == [("Red", "Red"), ("Green", "Green")]
 
 
-def test_rendered_form_uses_tbxforms_fields(snapshot_html):
-    """
-    The date renders as day, month and year inputs, and the multiselect as
-    checkboxes instead of a <select multiple>.
-    """
+def test_multiselect_field_renders_as_checkboxes(snapshot_html):
+    """The multiselect renders as checkboxes instead of a <select multiple>."""
     builder = WagtailFormBuilder(
-        [make_field("date"), make_field("multiselect", choices="Red, Green")]
+        [make_field("multiselect", choices="Red, Green")]
     )
     assert render_form(builder.get_form_class()()) == snapshot_html
