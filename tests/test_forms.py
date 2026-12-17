@@ -61,12 +61,12 @@ def test_multiselect_field_uses_checkboxes(choices):
     assert list(field.choices) == [("Red", "Red"), ("Green", "Green")]
 
 
-def test_form_renders(snapshot_html):
+def test_rendered_form_uses_tbxforms_fields(snapshot_html):
+    """
+    The date renders as day, month and year inputs, and the multiselect as
+    checkboxes instead of a <select multiple>.
+    """
     builder = WagtailFormBuilder(
-        [
-            make_field("singleline"),
-            make_field("date"),
-            make_field("multiselect", choices="Red, Green"),
-        ]
+        [make_field("date"), make_field("multiselect", choices="Red, Green")]
     )
     assert render_form(builder.get_form_class()()) == snapshot_html
