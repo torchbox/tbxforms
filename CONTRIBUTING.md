@@ -41,38 +41,48 @@ If your changes cause the snapshot tests to fail:
 
 #### Testing `tbxforms` in a real-world project
 
-`tbxforms` can also be published to https://test.pypi.org/project/tbxforms/ to
-make it easier to test changes to the package within a real-world project.
-
-##### Publishing to test.pypi
-
-To publish a new version of `tbxforms` to test.pypi:
-
-1. Push your branch
-2. Run the [Release workflow](https://github.com/torchbox/tbxforms/actions/workflows/release.yml) on your branch: click "Run workflow" and pick the branch (or run `gh workflow run release.yml --ref <branch>`). Once the tests pass, it publishes the branch to test.pypi as an alpha of the next minor version, numbered by the run (e.g. `4.4.0a57`). The run's summary page shows the install command
-
-##### Installing the alpha/test version
-
-Install the exact alpha version. test.pypi also has stable versions of `tbxforms`, which pip and Poetry would pick instead:
-
-```bash
-# Using poetry
-poetry source add --priority=explicit testpypi https://test.pypi.org/simple/
-poetry add --source testpypi tbxforms==4.4.0a57
-
-# Using pip
-pip install --index-url https://test.pypi.org/simple/ --no-deps tbxforms==4.4.0a57
-```
-
-(note, you may need to clear your project's poetry cache if Poetry cannot find the latest version: `poetry cache clear --all .`)
+Publish your branch to test.pypi, as described in [Test a branch on test.pypi](#test-a-branch-on-testpypi).
 
 ## Publishing
 
-The [Release workflow](https://github.com/torchbox/tbxforms/actions/workflows/release.yml) runs the linters and tests from `test.yml` before it publishes anything. You can still run `pre-commit run --all-files` and `uv run tox` locally first, as described in [Development](#development).
+Test builds and releases both run from the [Release workflow](https://github.com/torchbox/tbxforms/actions/workflows/release.yml), which runs the linters and tests before it publishes anything.
 
-1. Check the "Unreleased" section of CHANGELOG.md covers everything in the release, including any upgrade considerations
-2. On an up-to-date `main`, run `scripts/release.sh minor` (or `major`, `patch`, or a version such as `4.4.0`). It bumps the version in `pyproject.toml` and `package.json` and their lockfiles, turns "Unreleased" into the new version's heading, then commits, tags and pushes
-3. Approve the `release` deployment in the tag's Release workflow run. Once the tests pass, it publishes the packages to pypi.org and npmjs.com, then creates the [GitHub release](https://github.com/torchbox/tbxforms/releases) from the version's changelog section
+### Test a branch on test.pypi
+
+1. Push your branch.
+2. On the [Release workflow](https://github.com/torchbox/tbxforms/actions/workflows/release.yml) page, click **Run workflow**, pick your branch, then click **Run workflow** again.
+3. When the run finishes, open it. Its summary shows the version it published (e.g. `4.4.0a57`) and the command to install it.
+
+Install that exact version. test.pypi also has stable versions of `tbxforms`, which pip and Poetry would pick instead:
+
+```bash
+# Using pip
+pip install --index-url https://test.pypi.org/simple/ --no-deps tbxforms==4.4.0a57
+
+# Using poetry
+poetry source add --priority=explicit testpypi https://test.pypi.org/simple/
+poetry add --source testpypi tbxforms==4.4.0a57
+```
+
+If Poetry can't find the new version, clear its cache with `poetry cache clear --all .`.
+
+### Release a new version
+
+1. Check the "Unreleased" section of [CHANGELOG.md](CHANGELOG.md) covers everything in the release, including any upgrade considerations.
+2. Run:
+
+    ```bash
+    git switch main && git pull
+    nvm use
+    scripts/release.sh minor
+    ```
+
+    Use `major`, `patch` or a version such as `4.4.0` instead of `minor` if needed. The script bumps the versions, moves the "Unreleased" changelog entries under the new version, then commits, tags and pushes. The push says it bypassed branch protection, which is expected.
+
+3. Open the new run on the [Release workflow](https://github.com/torchbox/tbxforms/actions/workflows/release.yml) page. Once the tests pass, click **Review deployments**, tick `release`, then click **Approve and deploy**.
+4. When the run finishes, the new version is on [PyPI](https://pypi.org/project/tbxforms/), [npm](https://www.npmjs.com/package/tbxforms) and [GitHub](https://github.com/torchbox/tbxforms/releases).
+
+If a publish step fails, fix the cause (usually the trusted publisher settings on PyPI or npm), then click **Re-run failed jobs** on the same run.
 
 ## Common tasks
 
