@@ -12,13 +12,13 @@ packaged static assets.
 
 ## Build, Test, and Development Commands
 
-Use Poetry for Python environment management in this repository.
+Use uv for Python environment management in this repository.
 
-- `poetry install` installs Python dependencies.
+- `uv sync` installs Python dependencies.
 - `npm install` installs frontend build and lint dependencies.
-- `poetry run pytest` runs the test suite against the active environment.
-- `poetry run tox` runs the supported Python/Django matrix from `tox.ini`.
-- `poetry run pytest --snapshot-update` updates Syrupy snapshots after checking
+- `uv run pytest` runs the test suite against the active environment.
+- `uv run tox` runs the supported Python/Django matrix from `tox.ini`.
+- `uv run pytest --snapshot-update` updates Syrupy snapshots after checking
   the rendered HTML change is intentional.
 - `pre-commit run --all-files` runs Python, template, JS, and formatting checks.
 - `npm run lint` runs ESLint and Prettier checks.
@@ -39,7 +39,7 @@ Tests use pytest, Django test settings from `tests/settings.py`, and Syrupy for
 HTML snapshots. Name test files `test_*.py` and place new coverage beside the
 feature area, for example `tests/layout/test_select.py` for layout rendering.
 For template output changes, review snapshot diffs before updating fixtures.
-Run targeted pytest during development, then `poetry run tox` for compatibility
+Run targeted pytest during development, then `uv run tox` for compatibility
 changes.
 
 ## Commit & Pull Request Guidelines
@@ -52,6 +52,5 @@ markup or styling changes.
 
 ## Agent-Specific Instructions
 
-Start new work on a branch and ask for the branch name first. Prefer Poetry when
-managing Python dependencies here, despite the general preference for UV in
-non-Poetry projects.
+Start new work on a branch and ask for the branch name first. Use uv when
+managing Python dependencies here.

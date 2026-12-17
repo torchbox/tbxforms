@@ -25,34 +25,28 @@ jobs:
       - run: npm run build
       - run: npm run report:package
   test_python:
-    runs-on: ubuntu-latest
+    # actions/setup-python has no Python 3.9 build for Ubuntu 26.04
+    runs-on: ${{ matrix.python == '3.9' && 'ubuntu-24.04' || 'ubuntu-latest' }}
     strategy:
       matrix:
         python: ['3.9', '3.10', '3.11', '3.12', '3.13', '3.14']
+    env:
+      UV_PYTHON: ${{ matrix.python }}
     steps:
       - uses: actions/checkout@v3
       - uses: actions/setup-python@v2
-        id: setup-python
         with:
           python-version: ${{ matrix.python }}
-      - uses: snok/install-poetry@v1
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
-          version: '1.8.5'
-          virtualenvs-create: true
-          virtualenvs-in-project: true
-      - id: poetry-cache
-        uses: actions/cache@v4
-        with:
-          path: .venv
-          key: ${{ runner.os }}-python-${{ steps.setup-python.outputs.python-version }}-${{ hashFiles('**/poetry.lock') }}
-      - if: steps.poetry-cache.outputs.cache-hit != 'true'
-        run: poetry install --no-interaction --no-root
-      - run: poetry run flake8 tbxforms tests
-      - run: poetry run isort tbxforms tests --check-only --diff
-      - run: poetry run black tbxforms tests --check
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run flake8 tbxforms tests
+      - run: uv run isort tbxforms tests --check-only --diff
+      - run: uv run black tbxforms tests --check
       # Enforce strict formatting on the snapshots
-      - run: poetry run djlint --check tests
+      - run: uv run djlint --check tests
       # Lint the project's templates
-      - run: poetry run djlint tbxforms
-      - run: poetry run tox
-      - run: poetry build
+      - run: uv run djlint tbxforms
+      - run: uv run tox
+      - run: scripts/build-python-package.sh
