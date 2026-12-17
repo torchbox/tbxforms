@@ -85,11 +85,6 @@ line-length = 79
 extension = "html"
 profile = "django"
 
-[tool.djlint.per-file-ignores]
-# Button renders submit buttons, so it relies on <button>'s default type, and
-# callers can still pass type="button" as an attribute.
-"tbxforms/templates/tbxforms/layout/button.html" = "H043"
-
 [build-system]
 requires = ["uv_build>=0.13.16,<0.14"]
 build-backend = "uv_build"

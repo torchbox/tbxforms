@@ -20,6 +20,10 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 - Django 6.1 and Python 3.15 support [#113]
 
+### Changed
+
+- Buttons have `type="submit"` unless you pass another `type`, such as `type="button"` [#114]
+
 ### Removed
 
 - Django 4.2, Python 3.9 and Python 3.10 support, as they're all end of life [#113]
