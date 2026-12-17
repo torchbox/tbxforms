@@ -1,6 +1,6 @@
 [project]
 name = "tbxforms"
-version = "4.3.1"
+version = "5.0.0"
 description = "A Torchbox-flavoured template pack for django-crispy-forms, adapted from crispy-forms-gds"
 authors = [
     { name = "Kyle Bayler", email = "kyle.bayler@torchbox.com" },

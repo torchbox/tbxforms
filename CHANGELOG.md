@@ -16,6 +16,8 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## Unreleased
 
+## [5.0.0](https://github.com/torchbox/tbxforms/releases/tag/v5.0.0)
+
 ### Added
 
 - Python support for 3.13, 3.14 and 3.15 [#109] [#113]
