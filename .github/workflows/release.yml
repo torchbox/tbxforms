@@ -70,5 +70,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv version --frozen --bump minor --bump "alpha=$GITHUB_RUN_NUMBER"
       - run: uv build
       - run: uv publish --publish-url https://test.pypi.org/legacy/
+      - run: echo "\`pip install --index-url https://test.pypi.org/simple/ --no-deps tbxforms==$(uv version --short)\`" >> "$GITHUB_STEP_SUMMARY"

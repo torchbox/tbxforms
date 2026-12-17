@@ -48,20 +48,20 @@ make it easier to test changes to the package within a real-world project.
 
 To publish a new version of `tbxforms` to test.pypi:
 
-1. Set a new alpha version in `pyproject.toml` (e.g. `version = "4.3.0-alpha.1"`)
-2. Push your branch
-3. Run the [Release workflow](https://github.com/torchbox/tbxforms/actions/workflows/release.yml) on your branch: click "Run workflow" and pick the branch (or run `gh workflow run release.yml --ref <branch>`). Once the tests pass, it builds the branch and publishes it to test.pypi
+1. Push your branch
+2. Run the [Release workflow](https://github.com/torchbox/tbxforms/actions/workflows/release.yml) on your branch: click "Run workflow" and pick the branch (or run `gh workflow run release.yml --ref <branch>`). Once the tests pass, it publishes the branch to test.pypi as an alpha of the next minor version, numbered by the run (e.g. `4.4.0a57`). The run's summary page shows the install command
 
 ##### Installing the alpha/test version
 
-To install the alpha/test version of `tbxforms`, run:
+Install the exact alpha version. test.pypi also has stable versions of `tbxforms`, which pip and Poetry would pick instead:
 
 ```bash
 # Using poetry
-poetry add tbxforms --index-url https://test.pypi.org/simple/
+poetry source add --priority=explicit testpypi https://test.pypi.org/simple/
+poetry add --source testpypi tbxforms==4.4.0a57
 
 # Using pip
-pip install --index-url https://test.pypi.org/simple/ --no-deps tbxforms
+pip install --index-url https://test.pypi.org/simple/ --no-deps tbxforms==4.4.0a57
 ```
 
 (note, you may need to clear your project's poetry cache if Poetry cannot find the latest version: `poetry cache clear --all .`)
