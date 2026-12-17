@@ -47,6 +47,8 @@ jobs:
       - run: uv run djlint --check tests
       # Lint the project's templates
       - run: uv run djlint tbxforms
-      # Only this job's Python version (e.g. py311 for 3.11), failing if it's missing
+      # Run only this job's tox envs (3.11 becomes py311). Without -f,
+      # every job also ran the envs for the runner's own Python. Fail if
+      # this Python is missing, rather than skipping every env and passing.
       - run: uv run tox -f "py${UV_PYTHON/./}" --skip-missing-interpreters false
       - run: scripts/build-python-package.sh
