@@ -211,6 +211,9 @@ These can be changed during instantiation or [on the go](https://django-crispy-f
 Submit buttons are not automatically added to forms. To add one, you can extend
 the `form.helper.layout` (examples below).
 
+Buttons have `type="submit"` unless you pass another `type`, such as
+`type="button"` for a button that shouldn't submit the form.
+
 Extend during instantiation:
 
 ```python

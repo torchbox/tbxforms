@@ -35,6 +35,10 @@ class TestButtons:
         button = button_factory("name", "Title", css_id="new_id")
         assert render_template(self.TEMPLATE, input=button) == snapshot_html
 
+    def test_type(self, button_factory, snapshot_html):
+        button = button_factory("name", "Title", type="button")
+        assert render_template(self.TEMPLATE, input=button) == snapshot_html
+
     def test_extra_attributes(self, button_factory, snapshot_html):
         button = button_factory("name", "Title", key="value")
         assert render_template(self.TEMPLATE, input=button) == snapshot_html

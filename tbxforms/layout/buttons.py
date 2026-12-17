@@ -35,6 +35,10 @@ class Button(BaseInput):
         disabled (bool, optional): is the button disabled. The default is
             ``False``.
 
+        type (str, optional): the button's ``type`` attribute. The default is
+            ``"submit"``. Use ``"button"`` for a button that doesn't submit
+            the form, or ``"reset"`` for one that resets it.
+
         css_id (str, optional): an unique identifier for the <button>.
             Generally you will need to set this only if you need to add some
             javascript or very specific styling.
@@ -93,7 +97,15 @@ class Button(BaseInput):
             **kwargs,
         )
 
-    def __init__(self, name, value, disabled=False, css_class="", **kwargs):
+    def __init__(
+        self,
+        name,
+        value,
+        disabled=False,
+        css_class="",
+        type="submit",
+        **kwargs,
+    ):
         self.css_class = css_class
 
         if disabled:
@@ -101,6 +113,8 @@ class Button(BaseInput):
             kwargs["aria-disabled"] = "true"
 
         super().__init__(name, value, **kwargs)
+        # Set after super() so crispy's default id stays "button-id-<name>"
+        self.input_type = type
 
 
 class Submit(BaseInput):
