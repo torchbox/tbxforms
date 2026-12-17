@@ -33,9 +33,6 @@ Args:
 from django.utils import functional
 
 
-# Django 5+ internals changed the way the choices on a ChoiceField are
-# normalised. Subclassing Promise preserves the hint and divider attributes so
-# the field can be rendered.
 class Choice(functional.Promise):
     def __init__(self, value, label, **kwargs):
         self.value = value
