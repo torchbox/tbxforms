@@ -16,6 +16,14 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## Unreleased
 
+### Added
+
+- Django 6.1 and Python 3.15 support
+
+### Removed
+
+- Django 4.2, Python 3.9 and Python 3.10 support, as they're all end of life
+
 ### Developer
 
 - Replace Poetry with uv for dependency management, building and publishing

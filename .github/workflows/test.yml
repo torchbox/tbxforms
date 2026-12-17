@@ -25,11 +25,10 @@ jobs:
       - run: npm run build
       - run: npm run report:package
   test_python:
-    # actions/setup-python has no Python 3.9 build for Ubuntu 26.04
-    runs-on: ${{ matrix.python == '3.9' && 'ubuntu-24.04' || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     strategy:
       matrix:
-        python: ['3.9', '3.10', '3.11', '3.12', '3.13', '3.14']
+        python: ['3.11', '3.12', '3.13', '3.14', '3.15']
     env:
       UV_PYTHON: ${{ matrix.python }}
     steps:
