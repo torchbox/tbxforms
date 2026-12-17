@@ -41,6 +41,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Upgrade the dev tooling and CI actions, and remove unused dev dependencies [#114]
 - Test the Wagtail form builder against Wagtail 7 and 8 [#115]
 - Publish releases to PyPI and npm, and test builds to test.pypi, from GitHub Actions using trusted publishing [#112]
+- Add a `tests_pass` CI check, which passes only when every test job does, for branch protection to require [#112]
 
 ## [4.3.1](https://github.com/torchbox/tbxforms/releases/tag/v4.3.1)
 
