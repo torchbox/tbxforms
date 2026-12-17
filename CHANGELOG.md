@@ -18,8 +18,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
-- Django 6.1 and Python 3.15 support [#113]
-- Wagtail 8 support [#115]
+- Python support for 3.13, 3.14 and 3.15 [#109] [#113]
+- Django support for 5.2, 6.0 and 6.1 [#109] [#113]
+- Wagtail support for 7 and 8 [#109] [#115]
 
 ### Changed
 
@@ -31,18 +32,35 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Removed
 
-- Django 4.2, Python 3.9 and Python 3.10 support, as they're all end of life [#113]
-- Wagtail 6 support, as no Wagtail 6 release supports Django 5.2 [#115]
+- Python support for 3.8, 3.9 and 3.10 [#109] [#113]
+- Django support for 3.2, 4.0, 4.1, 4.2 and 5.0 [#109] [#113]
+- Wagtail support for 2, 3, 4 and 5 [#109]
 
 ### Developer
 
-- Replace Poetry with uv for dependency management, building and publishing [#111]
-- Fix the eslint, prettier and djlint pre-commit hooks [#111]
-- Upgrade the dev tooling and CI actions, and remove unused dev dependencies [#114]
-- Test the Wagtail form builder against Wagtail 7 and 8 [#115]
-- Publish releases to PyPI and npm, and test builds to test.pypi, from GitHub Actions using trusted publishing [#112]
-- Add a `tests_pass` CI check, which passes only when every test job does, for branch protection to require [#112]
-- Add `scripts/release.sh`, which bumps the versions, updates the changelog, and tags and pushes a release. CI creates the GitHub release from the changelog [#112]
+- Replace Poetry with uv [#111]
+- Publish releases and test.pypi builds from GitHub Actions, as described in CONTRIBUTING.md [#112] [#116]
+
+### Pinned packages updated
+
+- `django` from 3.2.x to 5.2.x [#109] [#113]
+- `django-crispy-forms` from 2.1.x to 2.6.x [#113]
+- `node` from 20 to 24 [#109]
+- `autoprefixer` from 10.4.2 to 10.5.0 [#109]
+- `black` from 24.3.0 to 26.12.0 [#114]
+- `coverage` from 6.1.1 to 7.18.0 [#114]
+- `djlint` from 1.23.3 to 1.54.9 [#114]
+- `eslint` from 7.32.0 to 10.2.1 [#109]
+- `flake8` from 5.0.4 to 7.5.0 [#109] [#114]
+- `isort` from 5.12.0 to 9.0.2 [#114]
+- `pre-commit` from 2.15.0 to 4.7.0 [#114]
+- `prettier` from 2.3.2 to 3.8.3 [#109]
+- `pytest` from 7.0.0 to 9.2.0 [#114]
+- `pytest-icdiff` from 0.5 to 0.9 [#114]
+- `sass` from 1.69.7 to 1.99.0 [#109]
+- `syrupy` from 4.6.0 to 7.0.4 [#114]
+- `tox` from 4.4 to 4.69.1 [#114]
+- `vite` from 2.9.18 to 8.0.10 [#109]
 
 ## [4.3.1](https://github.com/torchbox/tbxforms/releases/tag/v4.3.1)
 
