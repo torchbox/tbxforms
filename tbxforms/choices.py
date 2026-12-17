@@ -1,5 +1,3 @@
-from django import VERSION as DJANGO_VERSION
-
 """
 Choice is used for the items in the choices attribute of a form field.
 
@@ -32,24 +30,13 @@ Args:
         label and a 'divider' that is displayed after the radio button.
 """
 
-if DJANGO_VERSION < (5, 0):
-
-    class BaseChoice:
-        pass
-
-else:
-
-    # Django 5+ internals changed the way the choices on a ChoiceField are
-    # normalised. Changing the parent class to a Promise preserves the hint
-    # and divider attributes so the field can be rendered.
-
-    from django.utils import functional
-
-    class BaseChoice(functional.Promise):
-        pass
+from django.utils import functional
 
 
-class Choice(BaseChoice):
+# Django 5+ internals changed the way the choices on a ChoiceField are
+# normalised. Subclassing Promise preserves the hint and divider attributes so
+# the field can be rendered.
+class Choice(functional.Promise):
     def __init__(self, value, label, **kwargs):
         self.value = value
         self.label = label

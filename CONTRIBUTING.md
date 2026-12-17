@@ -8,7 +8,7 @@ We welcome all support, whether on bug reports, code, design, reviews, tests, do
 
 ### Installation
 
-With Python 3.9+, Node 24, and [uv](https://docs.astral.sh/uv/getting-started/installation/) installed, run:
+With Python 3.11+, Node 24, and [uv](https://docs.astral.sh/uv/getting-started/installation/) installed, run:
 
 ```bash
 git clone git@github.com:torchbox/tbxforms.git
