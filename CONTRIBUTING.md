@@ -74,13 +74,10 @@ pip install --index-url https://test.pypi.org/simple/ --no-deps tbxforms
 5. `uv lock` - Lock python packages
 6. `npm i --package-lock-only` - Lock javascript packages
 7. Commit changes to `main`
-8. Tag release commit (e.g. `v4.2.0`)
-9. Push changes and tag to `main`
-10. `npm run build` - build NPM package
-11. `scripts/build-python-package.sh` - build python package, and check it only has files git tracks
-12. `npm publish` - publish package to npmjs.com
-13. `uv publish` - publish package to pypi.org
-14. Create a [release](https://github.com/torchbox/tbxforms/releases) with relevant changelog entries and upgrade considerations
+8. Tag release commit (e.g. `v4.2.0`). The tag must match both versions, or the release fails
+9. Push changes and tag to `main` (e.g. `git push origin main v4.2.0`)
+10. Approve the `release` deployment in the tag's [Release workflow run](https://github.com/torchbox/tbxforms/actions/workflows/release.yml). Once the tests pass, it builds and publishes the packages to pypi.org and npmjs.com
+11. Create a [release](https://github.com/torchbox/tbxforms/releases) with relevant changelog entries and upgrade considerations
 
 ## Common tasks
 
