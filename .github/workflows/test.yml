@@ -52,4 +52,4 @@ jobs:
       # every job also ran the envs for the runner's own Python. Fail if
       # this Python is missing, rather than skipping every env and passing.
       - run: uv run tox -f "py${UV_PYTHON/./}" --skip-missing-interpreters false
-      - run: scripts/build-python-package.sh
+      - run: uv build

@@ -38,10 +38,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 - Replace Poetry with uv for dependency management, building and publishing [#111]
 - Fix the eslint, prettier and djlint pre-commit hooks [#111]
-- Check the built wheel only contains files git tracks [#111]
 - Upgrade the dev tooling and CI actions, and remove unused dev dependencies [#114]
 - Test the Wagtail form builder against Wagtail 7 and 8 [#115]
-- Publish releases to PyPI and npm from GitHub Actions, using trusted publishing [#112]
+- Publish releases to PyPI and npm, and test builds to test.pypi, from GitHub Actions using trusted publishing [#112]
 
 ## [4.3.1](https://github.com/torchbox/tbxforms/releases/tag/v4.3.1)
 
