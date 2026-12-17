@@ -8,9 +8,8 @@ from django import forms
 
 import pytest
 
-from crispy_forms.utils import render_crispy_form
-
 from tbxforms.fields import DateInputField
+from tests.utils import render_form
 
 # Only the tox environments with a "wt" factor install Wagtail
 wagtail_forms = pytest.importorskip("wagtail.contrib.forms.forms")
@@ -62,7 +61,7 @@ def test_multiselect_field_uses_checkboxes(choices):
     assert list(field.choices) == [("Red", "Red"), ("Green", "Green")]
 
 
-def test_form_renders():
+def test_form_renders(snapshot_html):
     builder = WagtailFormBuilder(
         [
             make_field("singleline"),
@@ -70,7 +69,4 @@ def test_form_renders():
             make_field("multiselect", choices="Red, Green"),
         ]
     )
-    html = render_crispy_form(builder.get_form_class()())
-    assert 'class="tbxforms"' in html
-    assert 'name="date_0"' in html
-    assert 'type="checkbox"' in html
+    assert render_form(builder.get_form_class()()) == snapshot_html
